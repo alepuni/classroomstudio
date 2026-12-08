@@ -48,7 +48,7 @@ body.touch .b,body.touch nav button,body.touch select,body.touch input[type=numb
 <p class="hint">Scrivi un nome e premi Aggiungi. <b>Doppio clic (o doppio tocco) sul nome</b>, oppure ✏️, per scegliere caratteristiche e relazioni. I dati restano solo in questo browser.</p>
 <div class="bar"><input id="ni" placeholder="Nome alunno" style="flex:1;min-width:140px;padding:8px;border:1px solid var(--ln);border-radius:6px;font:inherit" onkeydown="if(event.key=='Enter')addS()"><button class="b" onclick="addS()">+ Aggiungi</button></div>
 <div id="rost" class="card" style="padding:0"></div>
-<div class="bar"><b id="cnt"></b><button class="b g" onclick="dl()">⬇ Elenco .txt</button><label class="b g">⬆ Elenco .txt<input id="fl" type="file" accept=".txt,.csv" hidden></label><button class="b g" onclick="if(confirm('Azzerare lo storico delle coppie?')){hist={};saveCur()}">♻ Azzera storico coppie</button></div>
+<div class="bar"><b id="cnt"></b><button class="b g" onclick="dl()">⬇ Elenco .txt</button><label class="b g">⬆ Elenco .txt<input id="fl" type="file" accept=".txt,.csv" hidden></label><button class="b g" onclick="resetHist()">♻ Azzera storico coppie</button></div>
 <div class="bar"><b>Classe</b><button class="b" onclick="expCl()">💾 Salva classe</button><label class="b">📂 Carica classe<input id="fc" type="file" accept=".json,application/json" hidden></label><button class="b g" onclick="renCl()">✏️ Rinomina</button><button class="b g" onclick="delCl()">🗑 Elimina classe</button></div>
 <p class="hint">«Salva classe» scarica un file con elenco, tag, storico coppie e mappa dei posti: usalo come copia di sicurezza o per spostare la classe su un altro dispositivo.</p>
 <details><summary class="hint">Modifica come testo (avanzato)</summary><textarea id="txt" spellcheck="false"></textarea></details>
@@ -57,7 +57,7 @@ body.touch .b,body.touch nav button,body.touch select,body.touch input[type=numb
 <section id="po">
 <div class="bar np"><select id="ly"><option value="p1">Platea · singoli</option><option value="p2" selected>Platea · doppi</option><option value="p3">Platea · trio</option><option value="u">Ferro di cavallo</option><option value="c">Cerchio</option></select>
 Posti <input id="np" type="number" min="1" max="40" style="width:70px" placeholder="auto">
-<button class="b" onclick="setLay()">Crea aula</button><button class="b" onclick="assign()">🎲 Assegna posti</button><button class="b g" onclick="addObj('s')">+ Banco</button><button class="b g" onclick="addObj('b')">+ Lavagna</button><button class="b g" onclick="lockObj()">🔒 Blocca/sblocca</button><button class="b g" onclick="delObj()">🗑 Elimina selezionato</button><button class="b g" onclick="regPairs()">✔ Registra coppie</button><button class="b g" onclick="window.print()">🖨 Stampa</button></div>
+<button class="b" onclick="setLay()">Crea aula</button><button class="b" onclick="assign()">🎲 Assegna posti</button><button class="b g" onclick="addObj('s')">+ Banco</button><button class="b g" onclick="addObj('b')">+ Lavagna</button><button class="b g" onclick="lockObj()">🔒 Blocca/sblocca</button><button class="b g" onclick="delObj()">🗑 Elimina selezionato</button><button class="b g" onclick="regPairs()">✔ Registra coppie</button><button class="b g" onclick="resetHist()">♻ Resetta storico coppie</button><button class="b g" onclick="window.print()">🖨 Stampa</button></div>
 <p class="hint np">Trascina per spostare. Doppio tocco (o doppio clic) su due banchi per scambiare gli alunni. «Registra coppie» salva chi è vicino, per avvisarti alla prossima generazione.</p>
 <h2 id="pt">Disposizione dei posti</h2>
 <div class="wrap" id="wr"><div id="sz"><div id="st"></div></div></div><div id="warn" class="w np"></div>
@@ -137,6 +137,7 @@ function check(){const O=objs.filter(o=>o.t=='s'),m={};S.forEach(s=>m[s.n]=s);co
   if(rel(x,y,'lo')||(d<90&&rel(x,y,'no')))w.push('⛔ '+x.n+' e '+y.n+': non andrebbero vicini');
   else if(d<90){const h=hist[key(x,y)];if(h)w.push('↺ '+x.n+' e '+y.n+': già vicini '+h+(h>1?' volte':' volta'))}});
  $('#warn').innerHTML=w.join('<br>');saveCur()}
+function resetHist(){if(!confirm('Azzerare lo storico delle coppie di questa classe?'))return;hist={};saveCur();check()}
 function regPairs(){const O=objs.filter(o=>o.t=='s');pairs(O).forEach(([i,j,d])=>{if(d<90&&O[i].name&&O[j].name){const k=[O[i].name,O[j].name].sort().join('|');hist[k]=(hist[k]||0)+1}});saveCur();alert('Coppie registrate ✔')}
 /* utilità, scala, elenco interattivo */
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
